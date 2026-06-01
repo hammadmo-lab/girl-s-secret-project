@@ -1,0 +1,5 @@
+{
+  "name": "Girl's Secret Store Manager",
+  "description": "نظام احترافي لإدارة المخزون وفواتير المبيعات لمتجر Girl's Secret مع إمكانية طباعة وتصدير الفواتير بصيغة PDF ولوحة تحكم ذكية للكميات والمبيعات.",
+  "requestFramePermissions": []
+}
