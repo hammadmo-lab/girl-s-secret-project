@@ -87,6 +87,7 @@ const isValidInvoice = (value: unknown): value is Invoice => {
     isNonEmptyString(value.invoiceNumber) &&
     isNonEmptyString(value.customerName) &&
     typeof value.customerAddress === "string" &&
+    (value.customerPhone === undefined || typeof value.customerPhone === "string") &&
     isNonNegativeNumber(value.discount) &&
     isNonNegativeNumber(value.totalBeforeDiscount) &&
     isNonNegativeNumber(value.totalAfterDiscount) &&

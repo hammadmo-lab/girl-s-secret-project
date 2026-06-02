@@ -12,11 +12,13 @@ import {
   CalendarIcon, 
   UserIcon, 
   MapPinIcon, 
+  PhoneIcon,
   Trash2Icon,
   ShoppingBagIcon,
   Undo2Icon
 } from "lucide-react";
 import Logo from "./Logo";
+import InvoiceFacebookQr from "./InvoiceFacebookQr";
 
 interface InvoiceListProps {
   invoices: Invoice[];
@@ -33,6 +35,7 @@ export default function InvoiceList({ invoices, products, onCancelInvoice }: Inv
 
   const filteredInvoices = invoices.filter(inv =>
     inv.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (inv.customerPhone || "").includes(searchQuery) ||
     inv.invoiceNumber.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -91,15 +94,12 @@ export default function InvoiceList({ invoices, products, onCancelInvoice }: Inv
             {/* Real Printable A4 container */}
             <div 
               id="invoice-print-area"
-              className="bg-white w-[210mm] max-w-full min-h-[297mm] p-6 sm:p-12 shadow-md rounded-2xl flex flex-col justify-between text-slate-900 border border-slate-100/60"
+              className="invoice-print-area bg-white w-[210mm] max-w-full min-h-[297mm] p-6 sm:p-12 shadow-md rounded-2xl flex flex-col justify-between text-black border border-slate-100/60"
             >
               <div>
                 {/* 1. Header Centered Shop Logo */}
                 <div className="text-center border-b border-rose-100 pb-6 mb-6">
                   <Logo size="lg" centered={true} />
-                  <p className="text-xs text-rose-500 font-bold font-sans tracking-wide mt-2">
-                    نظام إدارة المبيعات الاحترافي
-                  </p>
                 </div>
 
                 {/* Invoice Meta details inside header */}
@@ -123,6 +123,12 @@ export default function InvoiceList({ invoices, products, onCancelInvoice }: Inv
                       <p className="text-xs text-slate-600 flex items-center justify-end gap-1">
                         {selectedInvoice.customerAddress}
                         <MapPinIcon className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                      </p>
+                    )}
+                    {selectedInvoice.customerPhone && (
+                      <p className="text-xs text-slate-600 flex items-center justify-end gap-1">
+                        {selectedInvoice.customerPhone}
+                        <PhoneIcon className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                       </p>
                     )}
                   </div>
@@ -176,14 +182,13 @@ export default function InvoiceList({ invoices, products, onCancelInvoice }: Inv
               </div>
 
               {/* 5. Fixed Static Invoice Footer */}
-              <div className="border-t border-rose-100 pt-6 mt-12 text-center text-xs text-slate-400 space-y-2">
-                <p className="font-bold text-rose-600 tracking-wide">شكراً لتسوقكِ وثقتكِ في متجرنا! 💖</p>
+              <div className="border-t border-rose-100 pt-6 mt-12 text-center text-xs text-black space-y-4">
+                <InvoiceFacebookQr />
+                <p className="font-bold tracking-wide">شكراً لتسوقكِ وثقتكِ في متجرنا!</p>
                 <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-1.5 pt-1.5 text-[11px] font-sans">
                   <span>اسم البيدج: <strong className="text-slate-700">girl's secret (متجر أونلاين)</strong></span>
-                  <span className="text-slate-300">|</span>
+                  <span>|</span>
                   <span>رقم التواصل: <strong className="text-slate-700 font-mono">01211129146</strong></span>
-                  <span className="text-slate-300">|</span>
-                  <span className="text-[10px] text-slate-400">نظام إدارة فواتير مبيعات سحابي ذكي</span>
                 </div>
               </div>
 
@@ -283,6 +288,12 @@ export default function InvoiceList({ invoices, products, onCancelInvoice }: Inv
                             <MapPinIcon className="w-3 h-3 text-slate-300" />
                             {inv.customerAddress}
                           </span>
+                          {inv.customerPhone && (
+                            <span className="text-[11px] text-slate-400 flex items-center gap-0.5 font-mono" dir="ltr">
+                              <PhoneIcon className="w-3 h-3 text-slate-300" />
+                              {inv.customerPhone}
+                            </span>
+                          )}
                         </div>
                       </td>
 

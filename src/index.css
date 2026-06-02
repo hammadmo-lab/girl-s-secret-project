@@ -14,6 +14,16 @@
   }
 }
 
+.invoice-print-area,
+.invoice-print-area * {
+  color: #000 !important;
+}
+
+.invoice-print-area svg {
+  color: #000 !important;
+  stroke: #000 !important;
+}
+
 /* Print Specific Rules for High-Fidelity PDFs */
 @media print {
   /* Hide all external elements including headers, navbars, side controls */
@@ -51,4 +61,3 @@
     margin: 15mm;
   }
 }
-

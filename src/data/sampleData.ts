@@ -64,6 +64,7 @@ export const initialInvoices: Invoice[] = [
     invoiceNumber: "GS-1001",
     customerName: "فاطمة أحمد علي",
     customerAddress: "الدقي، الجيزة",
+    customerPhone: "01012345678",
     createdAt: "2026-05-28T12:00:00Z",
     items: [
       {
@@ -94,6 +95,7 @@ export const initialInvoices: Invoice[] = [
     invoiceNumber: "GS-1002",
     customerName: "سارة محمود عبدالله",
     customerAddress: "مصر الجديدة، القاهرة",
+    customerPhone: "01123456789",
     createdAt: "2026-05-30T15:30:00Z",
     items: [
       {

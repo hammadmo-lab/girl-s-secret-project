@@ -12,11 +12,13 @@ import {
   FileTextIcon, 
   UserIcon, 
   MapPinIcon, 
+  PhoneIcon,
   ArrowRightIcon, 
   BadgePercentIcon,
   CheckCircle2Icon
 } from "lucide-react";
 import Logo from "./Logo";
+import InvoiceFacebookQr from "./InvoiceFacebookQr";
 
 interface InvoiceCreatorProps {
   products: Product[];
@@ -28,6 +30,7 @@ export default function InvoiceCreator({ products, onCompleteInvoice, onNavigate
   // 1. Customer Details States
   const [customerName, setCustomerName] = useState("");
   const [customerAddress, setCustomerAddress] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
 
   // 2. State for active list of items to place in invoice
   const [invoiceItems, setInvoiceItems] = useState<Omit<InvoiceItem, "id" | "totalPrice">[]>([]);
@@ -159,6 +162,7 @@ export default function InvoiceCreator({ products, onCompleteInvoice, onNavigate
     const invoiceData = {
       customerName: customerName.trim(),
       customerAddress: customerAddress.trim() || "غير محدد",
+      customerPhone: customerPhone.trim(),
       items: invoiceItems.map((item, idx) => {
         const product = products.find(p => p.id === item.productId);
 
@@ -184,6 +188,7 @@ export default function InvoiceCreator({ products, onCompleteInvoice, onNavigate
       // Clean draft states
       setCustomerName("");
       setCustomerAddress("");
+      setCustomerPhone("");
       setInvoiceItems([]);
       setDiscount("0");
     } else {
@@ -235,15 +240,12 @@ export default function InvoiceCreator({ products, onCompleteInvoice, onNavigate
             {/* The Actual Real Printable A4 Invoice Container */}
             <div 
               id="invoice-print-area"
-              className="bg-white w-[210mm] max-w-full min-h-[297mm] p-6 sm:p-12 shadow-md rounded-2xl flex flex-col justify-between text-slate-900 border border-slate-100/60"
+              className="invoice-print-area bg-white w-[210mm] max-w-full min-h-[297mm] p-6 sm:p-12 shadow-md rounded-2xl flex flex-col justify-between text-black border border-slate-100/60"
             >
               <div>
                 {/* 1. Header Centered Shop Logo */}
                 <div className="text-center border-b border-rose-100 pb-6 mb-6">
                   <Logo size="lg" centered={true} />
-                  <p className="text-xs text-rose-500 font-bold font-sans tracking-wide mt-2">
-                    نظام إدارة المبيعات الاحترافي
-                  </p>
                 </div>
 
                 {/* Invoice Meta details inside header */}
@@ -267,6 +269,12 @@ export default function InvoiceCreator({ products, onCompleteInvoice, onNavigate
                       <p className="text-xs text-slate-600 flex items-center justify-end gap-1">
                         {recentCompletedInvoice.customerAddress}
                         <MapPinIcon className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                      </p>
+                    )}
+                    {recentCompletedInvoice.customerPhone && (
+                      <p className="text-xs text-slate-600 flex items-center justify-end gap-1">
+                        {recentCompletedInvoice.customerPhone}
+                        <PhoneIcon className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                       </p>
                     )}
                   </div>
@@ -320,14 +328,13 @@ export default function InvoiceCreator({ products, onCompleteInvoice, onNavigate
               </div>
 
               {/* 5. Fixed Static Invoice Footer */}
-              <div className="border-t border-rose-100 pt-6 mt-12 text-center text-xs text-slate-400 space-y-2">
-                <p className="font-bold text-rose-600 tracking-wide">شكراً لتسوقكِ وثقتكِ في متجرنا! 💖</p>
+              <div className="border-t border-rose-100 pt-6 mt-12 text-center text-xs text-black space-y-4">
+                <InvoiceFacebookQr />
+                <p className="font-bold tracking-wide">شكراً لتسوقكِ وثقتكِ في متجرنا!</p>
                 <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-1.5 pt-1.5 text-[11px] font-sans">
                   <span>اسم البيدج: <strong className="text-slate-700">girl's secret (متجر أونلاين)</strong></span>
-                  <span className="text-slate-300">|</span>
+                  <span>|</span>
                   <span>رقم التواصل: <strong className="text-slate-700 font-mono">01211129146</strong></span>
-                  <span className="text-slate-300">|</span>
-                  <span className="text-[10px] text-slate-400">نظام إدارة فواتير مبيعات سحابي ذكي</span>
                 </div>
               </div>
 
@@ -372,7 +379,7 @@ export default function InvoiceCreator({ products, onCompleteInvoice, onNavigate
                 بيانات عميل الفاتورة
               </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-zinc-400 block">اسم العميل بالكامل</label>
                   <input
@@ -381,6 +388,19 @@ export default function InvoiceCreator({ products, onCompleteInvoice, onNavigate
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     className="w-full bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:border-rose-500 outline-none rounded-xl px-4 py-2.5 text-sm font-medium"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-bold text-zinc-400 block">رقم تليفون العميل</label>
+                  <input
+                    type="tel"
+                    inputMode="tel"
+                    placeholder="مثال: 01012345678"
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value)}
+                    className="w-full bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:border-rose-500 outline-none rounded-xl px-4 py-2.5 text-sm font-medium text-left"
+                    dir="ltr"
                   />
                 </div>
 
